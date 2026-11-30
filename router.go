@@ -20,7 +20,7 @@ func (e *DispatchError) Error() string { return e.Reason }
 // enforcing global and per-route concurrency limits.
 type Router struct {
 	cfg       *Config
-	routes    map[string]*RouteConfig // command → config
+	routes    map[string]*RouteConfig  // command → config
 	globalSem chan struct{}            // global concurrency gate
 	routeSems map[string]chan struct{} // per-command concurrency gates
 

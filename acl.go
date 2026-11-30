@@ -51,4 +51,3 @@ func (a *ACL) isEmpty() bool {
 		len(a.DenyChannels) == 0 &&
 		len(a.DenyUsers) == 0
 }
-

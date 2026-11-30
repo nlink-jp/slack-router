@@ -21,10 +21,10 @@ type SlackConfig struct {
 }
 
 type GlobalConfig struct {
-	MaxConcurrentWorkers    int            `yaml:"max_concurrent_workers"`
-	LogLevel                string         `yaml:"log_level"`
-	HeartbeatIntervalStr    string         `yaml:"heartbeat_interval"`
-	Messages                GlobalMessages `yaml:"messages"`
+	MaxConcurrentWorkers int            `yaml:"max_concurrent_workers"`
+	LogLevel             string         `yaml:"log_level"`
+	HeartbeatIntervalStr string         `yaml:"heartbeat_interval"`
+	Messages             GlobalMessages `yaml:"messages"`
 
 	// HeartbeatInterval is parsed from HeartbeatIntervalStr. 0 disables heartbeat logging.
 	HeartbeatInterval time.Duration `yaml:"-"`
