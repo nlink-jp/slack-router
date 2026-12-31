@@ -7,7 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.4.2] - 2026-12-31
+## [0.4.3] - 2026-12-31
+
+### Fixed
+
+- The release archives leave out `verify-build-paths.py`, a build-time check. It
+  sat in `scripts/`, which is shipped whole, and is now in `build-tools/`.
+
+## [0.4.2] - 2026-12-31 [not published]
 
 ### Fixed
 

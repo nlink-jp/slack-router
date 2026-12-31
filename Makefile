@@ -14,7 +14,7 @@ GO_BUILD := go build -trimpath -ldflags "$(LDFLAGS)"
 # project that bundles scripts/ into the release zip (the routed
 # command samples live there), so build-time helpers live in
 # build-tools/ instead of scripts/ to keep them out of the
-# distribution. Both files are verbatim copies of the templates
+# distribution. The files are verbatim copies of the templates
 # in nlink-jp/.github/templates/.
 CODESIGN_IDENTITY ?= Developer ID Application
 NOTARY_PROFILE    ?= nlink-jp-notary
@@ -22,7 +22,8 @@ NOTARY_PROFILE    ?= nlink-jp-notary
 # Files bundled into each release zip alongside the binary.
 # Adjust this list if you add more files worth shipping.
 # build-tools/ is intentionally NOT here — it holds the
-# codesign/notarize helpers, which are build-time only.
+# codesign/notarize helpers and the archive check, which are
+# build-time only.
 BUNDLE_FILES := README.md LICENSE CHANGELOG.md config.example.yaml .env.example docs scripts
 
 # darwin ships arm64 only (no amd64, no universal). linux keeps its matrix;
@@ -131,7 +132,7 @@ verify-release: ## Refuse to release an un-notarized zip (marker gate)
 		if [ "$$got" != "$$want" ]; then \
 			echo "verify-release: FAIL — $$f holds $$got under $$name/; expected $$want"; exit 1; fi; \
 	done
-	@scripts/verify-build-paths.py "dist" "$(VERSION)"
+	@build-tools/verify-build-paths.py "dist" "$(VERSION)"
 	@echo "verify-release: OK ($(VERSION), notarized, unpacks, runs, reports its version, clean linux archives)"
 
 .PHONY: package
