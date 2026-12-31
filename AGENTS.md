@@ -121,6 +121,18 @@ make release  # cross-compile + zip → dist/
 make verify-release  # gate: notarized, fresh, runs at this version, clean linux archives (run before upload)
 ```
 
+### Homebrew formula
+
+There is no `make brew` here. The release zip wraps its files in a versioned
+directory, so `Formula/slack-router.rb` in `nlink-jp/homebrew-tap` is edited by
+hand after each release: the version in `url` (twice) and the `sha256` of the
+published darwin-arm64 zip. `check-org.sh` fails until it is done.
+
+### Files that ship
+
+`scripts/` goes into every release archive whole. Build-time tools belong in
+`build-tools/`.
+
 ### Supported platforms
 - `darwin/arm64` (macOS ships arm64 only; Intel builds from source)
 - `linux/amd64`, `linux/arm64`
