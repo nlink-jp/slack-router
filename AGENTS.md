@@ -15,7 +15,7 @@ binary with no inbound port. All config lives in `config.yaml`.
 
 ## Language and Toolchain
 
-- **Go 1.27.4 or later** (`go.mod`). The floor is a security floor, not a feature target: this daemon holds a
+- **Go 1.27.5 or later** (`go.mod`). The floor is a security floor, not a feature target: this daemon holds a
   TLS connection to Slack on the standard library, so it is built with a release that has its fixes
 - **`go.mod` module**: `github.com/nlink-jp/slack-router`
 - All files are `package main` — there are no sub-packages

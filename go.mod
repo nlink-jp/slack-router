@@ -1,6 +1,6 @@
 module github.com/nlink-jp/slack-router
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/slack-go/slack v0.23.1
