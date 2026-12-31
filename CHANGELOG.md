@@ -17,6 +17,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   in v0.4.1 left a comparison that is always true (`RunContext` never returns
   nil; the shutdown check now reads the context alone, with no change in
   behaviour). A build-tooling fix: nothing in the released binary changes.
+- Linux archives record `root:root` as the owner of every file. They named the
+  account that built them.
 
 ### Changed
 

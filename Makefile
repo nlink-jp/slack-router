@@ -72,7 +72,7 @@ release: vuln ## Cross-compile for all platforms, sign, package, notarize darwin
 		build-tools/codesign-darwin.sh "$$stagedir/$(BINARY)" "$(CODESIGN_IDENTITY)" || true; \
 		cp -r $(BUNDLE_FILES) "$$stagedir/"; \
 		if [ "$$os" = linux ]; then \
-			( cd dist && COPYFILE_DISABLE=1 tar --no-xattrs -czf "$$name.tar.gz" "$$name/" ); archive="dist/$$name.tar.gz"; \
+			( cd dist && COPYFILE_DISABLE=1 tar --no-xattrs --uid 0 --gid 0 --uname root --gname root -czf "$$name.tar.gz" "$$name/" ); archive="dist/$$name.tar.gz"; \
 		else \
 			( cd dist && zip -qr "$$name.zip" "$$name/" ); archive="dist/$$name.zip"; \
 		fi; \
