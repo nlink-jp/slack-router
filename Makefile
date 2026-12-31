@@ -131,6 +131,7 @@ verify-release: ## Refuse to release an un-notarized zip (marker gate)
 		if [ "$$got" != "$$want" ]; then \
 			echo "verify-release: FAIL — $$f holds $$got under $$name/; expected $$want"; exit 1; fi; \
 	done
+	@scripts/verify-build-paths.py "dist" "$(VERSION)"
 	@echo "verify-release: OK ($(VERSION), notarized, unpacks, runs, reports its version, clean linux archives)"
 
 .PHONY: package
